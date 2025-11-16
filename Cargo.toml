@@ -1,0 +1,20 @@
+[package]
+name = "libnipa"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "libnipa"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+ffmpeg-sys-next = "6.1.0"
+libc = "0.2"
+thiserror = "1"
+lazy_static = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1
